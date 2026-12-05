@@ -55,8 +55,6 @@ class ProductListFragment : Fragment() {
     private fun setupRefreshButton() {
         binding.refreshButton.setOnClickListener {
             viewModel.fetchProducts()
-            it.visibility = View.GONE
-            binding.errorTextView.visibility = View.GONE
         }
     }
 
@@ -68,24 +66,22 @@ class ProductListFragment : Fragment() {
                         is Resource.Loading -> {
                             if (resource.data == null) {
                                 binding.loadingIndicator.visibility = View.VISIBLE
+                                binding.errorCard.visibility = View.GONE
                             } else {
                                 binding.loadingIndicator.visibility = View.GONE
-                                binding.errorTextView.visibility = View.GONE
-                                binding.refreshButton.visibility = View.GONE
+                                binding.errorCard.visibility = View.GONE
                             }
                             resource.data?.let { productAdapter.submitList(it) }
                         }
                         is Resource.Success -> {
                             binding.loadingIndicator.visibility = View.GONE
-                            binding.errorTextView.visibility = View.GONE
-                            binding.refreshButton.visibility = View.GONE
+                            binding.errorCard.visibility = View.GONE
                             resource.data?.let { productAdapter.submitList(it) }
                         }
                         is Resource.Error -> {
                             binding.loadingIndicator.visibility = View.GONE
                             binding.errorTextView.text = resource.message
-                            binding.errorTextView.visibility = View.VISIBLE
-                            binding.refreshButton.visibility = View.VISIBLE
+                            binding.errorCard.visibility = View.VISIBLE
                             resource.data?.let { productAdapter.submitList(it) }
                         }
                     }
